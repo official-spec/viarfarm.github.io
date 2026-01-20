@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Lora:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Custom Rustic Americana Colors */
+  --color-barn-red: #8B3A3A;
+  --color-wood-brown: #6B4423;
+  --color-wheat-gold: #D4A574;
+  --color-sage-green: #7A8B6F;
+  --color-cream: #F5F1E8;
+  --color-dark-earth: #3A2F2F;
+}
+
+/* Rustic Americana Heritage Design Philosophy
+   - Warm earth tones reflecting Virginia soil and sunset pastures
+   - Asymmetric layouts inspired by farmland boundaries
+   - Heritage typography honoring traditional farm signage
+   - Textured backgrounds with organic shapes
+*/
+
+:root {
+  --primary: #8B3A3A; /* Barn Red */
+  --primary-foreground: #F5F1E8; /* Cream */
+  --sidebar-primary: #6B4423; /* Wood Brown */
+  --sidebar-primary-foreground: #F5F1E8;
+  --chart-1: #D4A574;
+  --chart-2: #7A8B6F;
+  --chart-3: #8B3A3A;
+  --chart-4: #6B4423;
+  --chart-5: #3A2F2F;
+  --radius: 0.25rem; /* Subtle rounding for rustic feel */
+  
+  --background: #F5F1E8; /* Cream background */
+  --foreground: #3A2F2F; /* Dark earth text */
+  --card: #FFFFFF;
+  --card-foreground: #3A2F2F;
+  --popover: #FFFFFF;
+  --popover-foreground: #3A2F2F;
+  --secondary: #D4A574; /* Wheat gold */
+  --secondary-foreground: #3A2F2F;
+  --muted: #E8DCC8;
+  --muted-foreground: #6B4423;
+  --accent: #7A8B6F; /* Sage green */
+  --accent-foreground: #F5F1E8;
+  --destructive: #C53030;
+  --destructive-foreground: #F5F1E8;
+  --border: #D4C4A8;
+  --input: #D4C4A8;
+  --ring: #8B3A3A;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #3A2F2F;
+  --sidebar-accent: #E8DCC8;
+  --sidebar-accent-foreground: #3A2F2F;
+  --sidebar-border: #D4C4A8;
+  --sidebar-ring: #8B3A3A;
+}
+
+.dark {
+  --primary: #D4A574;
+  --primary-foreground: #3A2F2F;
+  --sidebar-primary: #8B3A3A;
+  --sidebar-primary-foreground: #F5F1E8;
+  --background: #2A2220;
+  --foreground: #F5F1E8;
+  --card: #3A2F2F;
+  --card-foreground: #F5F1E8;
+  --popover: #3A2F2F;
+  --popover-foreground: #F5F1E8;
+  --secondary: #6B4423;
+  --secondary-foreground: #F5F1E8;
+  --muted: #4A3A30;
+  --muted-foreground: #D4C4A8;
+  --accent: #7A8B6F;
+  --accent-foreground: #F5F1E8;
+  --destructive: #E85D75;
+  --destructive-foreground: #F5F1E8;
+  --border: #4A3A30;
+  --input: #4A3A30;
+  --ring: #D4A574;
+  --chart-1: #D4A574;
+  --chart-2: #7A8B6F;
+  --chart-3: #8B3A3A;
+  --chart-4: #6B4423;
+  --chart-5: #3A2F2F;
+  --sidebar: #3A2F2F;
+  --sidebar-foreground: #F5F1E8;
+  --sidebar-accent: #4A3A30;
+  --sidebar-accent-foreground: #F5F1E8;
+  --sidebar-border: #4A3A30;
+  --sidebar-ring: #D4A574;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-display: swap;
+  }
+  
+  /* Typography System - Matching Logo Font Style */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    font-display: swap;
+    text-transform: uppercase;
+  }
+  
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.1em;
+  }
+  
+  h2 {
+    font-size: 2.75rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+  }
+  
+  h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
+  
+  h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+  }
+  
+  h5 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+  }
+  
+  h6 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+  
+  p {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  
+  .font-display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  
+  .font-body {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+  }
+  
+  .font-accent {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+  
+  /* Rustic texture overlay utility */
+  .texture-overlay {
+    position: relative;
+  }
+  
+  .texture-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  
+  /* Diagonal section divider */
+  .diagonal-cut-top {
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+    margin-top: -3rem;
+    padding-top: 5rem;
+  }
+  
+  .diagonal-cut-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+    padding-bottom: 5rem;
+    margin-bottom: -3rem;
+  }
+}
+
+/* Custom animations for rustic feel */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
